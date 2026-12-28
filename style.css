@@ -47,4 +47,162 @@
     align-items: flex-start;
     flex-direction: column;
   }
+/* =========================================
+   RESPONSIVE FIX — TABLET & MOBILE
+========================================= */
 
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+img,
+iframe {
+  max-width: 100%;
+}
+
+/* TABLET */
+@media (max-width: 1000px) {
+  .site-header {
+    padding-inline: 4%;
+  }
+
+  .hero {
+    grid-template-columns: 1fr 0.8fr;
+    gap: 24px;
+  }
+
+  .hero h1 {
+    font-size: clamp(36px, 5vw, 55px);
+  }
+
+  .expertise-grid,
+  #awards .expertise-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* MOBILE */
+@media (max-width: 760px) {
+  .site-header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 12px 5%;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+    margin-left: auto;
+  }
+
+  .site-header nav {
+    display: none;
+    order: 4;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .site-header nav.open,
+  .site-header nav.active {
+    display: flex;
+  }
+
+  .language-switch {
+    margin-left: 0;
+  }
+
+  .section {
+    width: 90%;
+    padding: 65px 0;
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: auto;
+    padding-top: 45px;
+    gap: 25px;
+  }
+
+  .hero-copy,
+  .portrait-wrap {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .hero h1 {
+    font-size: clamp(36px, 9vw, 52px);
+    overflow-wrap: anywhere;
+  }
+
+  .portrait-wrap {
+    min-height: 380px;
+  }
+
+  .about-grid,
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .expertise-grid,
+  #experience .expertise-grid,
+  #awards .expertise-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-links {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-item {
+    min-width: 0;
+  }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 480px) {
+  .section {
+    width: 90%;
+    padding: 52px 0;
+  }
+
+  .hero h1 {
+    font-size: clamp(32px, 9vw, 42px);
+  }
+
+  .hero-meta {
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .portrait-wrap {
+    min-height: 320px;
+  }
+
+  .portrait-frame {
+    width: 82%;
+    min-height: 290px;
+  }
+
+  .floating-chip {
+    font-size: 8px;
+    padding: 7px 9px;
+  }
+
+  .contact-panel {
+    padding: 22px 17px;
+  }
+
+  .contact-item {
+    gap: 12px;
+    padding: 14px;
+  }
+
+  footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
