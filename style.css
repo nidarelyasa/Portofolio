@@ -1,7 +1,8 @@
+
 /* =========================================================
    NIDAR ELYASA — PORTFOLIO
    Midnight Indigo & Electric Violet
-   Complete stylesheet + certificate preview styles
+   Complete Revised Stylesheet
 ========================================================= */
 
 :root {
@@ -21,6 +22,8 @@
   --max: 1240px;
   --radius: 12px;
 }
+
+/* RESET */
 
 * {
   box-sizing: border-box;
@@ -502,7 +505,6 @@ main {
   line-height: 1.7;
 }
 
-
 /* EXPERTISE */
 
 .expertise-grid {
@@ -521,11 +523,7 @@ main {
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: linear-gradient(
-    145deg,
-    rgba(23, 27, 54, .94),
-    rgba(17, 21, 43, .9)
-  );
+  background: linear-gradient(145deg, rgba(23, 27, 54, .94), rgba(17, 21, 43, .9));
   transition: transform .25s ease, border-color .25s ease;
 }
 
@@ -601,27 +599,6 @@ main {
   background: rgba(67, 140, 255, .07);
   color: #AFCBFF;
 }
-
-/* MOBILE EXPERTISE */
-
-@media (max-width: 1000px) {
-  .expertise-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 760px) {
-  .expertise-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 560px) {
-  .expertise-card {
-    padding: 21px;
-  }
-}
-
 
 /* PROJECTS */
 
@@ -757,7 +734,6 @@ main {
   font-size: 10px;
 }
 
-
 /* EXPERIENCE */
 
 #experience .expertise-grid {
@@ -766,6 +742,56 @@ main {
 
 #experience .expertise-card {
   padding: 23px;
+}
+
+/* COMPANY LOGOS — EXPERIENCE */
+
+.company-logo-wrap {
+  display: flex;
+  width: 160px;
+  height: 72px;
+  align-items: center;
+  justify-content: center;
+  margin: 20px 0;
+  padding: 9px 13px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 9px;
+  background: #fff;
+}
+
+.company-logo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 145px;
+  max-height: 54px;
+  object-fit: contain;
+  object-position: center;
+  filter: none;
+  opacity: 1;
+  transition: transform .25s ease;
+}
+
+.expertise-card:hover .company-logo {
+  transform: scale(1.05);
+}
+
+.company-logo-text {
+  color: #222b45;
+  font-family: var(--font);
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -.04em;
+  text-align: center;
+}
+
+.company-logo-text span {
+  display: block;
+  color: #667085;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .12em;
 }
 
 /* TEACHING */
@@ -886,7 +912,71 @@ main {
 /* AWARDS */
 
 #awards .expertise-grid {
+  display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+
+#awards .certificate-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: 24px;
+}
+
+#awards .certificate-card h3 {
+  margin: 12px 0 8px;
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+#awards .certificate-card > p:not(.eyebrow) {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.85;
+}
+
+#awards .certificate-preview {
+  position: relative;
+  width: 100%;
+  height: 205px;
+  margin: 15px 0 12px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+
+#awards .certificate-preview iframe,
+#awards .certificate-preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: contain;
+  background: #fff;
+}
+
+#awards .certificate-open {
+  display: inline-flex;
+  width: fit-content;
+  margin: 5px 0 12px;
+  color: var(--violet);
+  font-family: var(--mono);
+  font-size: 10px;
+  transition: color .3s ease, gap .3s ease;
+}
+
+#awards .certificate-open:hover {
+  color: var(--blue);
+  gap: 10px;
+}
+
+#awards .certificate-card .tags {
+  margin-top: auto;
+  padding-top: 16px;
 }
 
 /* CONTACT */
@@ -958,7 +1048,7 @@ footer a {
   font-family: var(--mono);
 }
 
-/* FOCUS ACCESSIBILITY */
+/* ACCESSIBILITY */
 
 a:focus-visible,
 button:focus-visible {
@@ -993,6 +1083,10 @@ button:focus-visible {
   .expertise-grid,
   #awards .expertise-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #awards .certificate-card {
+    padding: 22px;
   }
 }
 
@@ -1142,9 +1236,28 @@ button:focus-visible {
     padding: 21px;
   }
 
+  .company-logo-wrap {
+    width: 145px;
+    height: 66px;
+    margin: 16px 0;
+  }
+
+  .company-logo {
+    max-width: 130px;
+    max-height: 50px;
+  }
+
   .certificate-preview {
     height: 220px;
     margin-top: 16px;
+  }
+
+  #awards .certificate-card {
+    padding: 21px;
+  }
+
+  #awards .certificate-preview {
+    height: 220px;
   }
 
   .certificate-note {
@@ -1154,57 +1267,5 @@ button:focus-visible {
   footer {
     align-items: flex-start;
     flex-direction: column;
-  }
-}
-
-
-/* COMPANY LOGOS — EXPERIENCE */
-
-.company-logo-wrap {
-  display: flex;
-  width: 100%;
-  height: 65px;
-  align-items: center;
-  justify-content: flex-start;
-  margin: 20px 0;
-}
-
-.company-logo {
-  display: block;
-  width: auto;
-  max-width: 155px;
-  height: auto;
-  max-height: 52px;
-  object-fit: contain;
-  object-position: left center;
-  filter: grayscale(100%);
-  opacity: .85;
-  transition: filter .25s ease, opacity .25s ease,
-              transform .25s ease;
-}
-
-.expertise-card:hover .company-logo {
-  filter: grayscale(0%);
-  opacity: 1;
-  transform: translateY(-2px);
-}
-
-/* Logo dengan latar putih jika diperlukan */
-.company-logo-wrap img.logo-light-bg {
-  padding: 5px 9px;
-  border-radius: 5px;
-  background: #fff;
-}
-
-/* Mobile */
-@media (max-width: 560px) {
-  .company-logo-wrap {
-    height: 58px;
-    margin: 15px 0;
-  }
-
-  .company-logo {
-    max-width: 135px;
-    max-height: 45px;
   }
 }
