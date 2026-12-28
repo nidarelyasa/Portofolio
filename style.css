@@ -1717,3 +1717,69 @@ iframe {
     font-size: 11px;
   }
 }
+
+/* =========================================
+   MOBILE CERTIFICATE PREVIEW
+========================================= */
+
+@media (max-width: 760px) {
+
+  #certifications .certificate-preview {
+    position: relative;
+    display: flex;
+    height: 155px;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 10px;
+    overflow: hidden;
+    border: 1px solid rgba(155, 124, 255, .3);
+    border-radius: 10px;
+    background:
+      radial-gradient(
+        circle at 50% 0%,
+        rgba(114, 86, 232, .2),
+        transparent 70%
+      ),
+      linear-gradient(145deg, #171B36, #101428);
+  }
+
+  /* Sembunyikan PDF viewer bawaan browser */
+  #certifications .certificate-preview iframe {
+    display: none;
+  }
+
+  /* Ikon PDF */
+  #certifications .certificate-preview::before {
+    content: "PDF";
+    display: flex;
+    width: 48px;
+    height: 58px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(155, 124, 255, .5);
+    border-radius: 7px;
+    background: rgba(114, 86, 232, .14);
+    color: #B9A5FF;
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  #certifications .certificate-preview::after {
+    content: "CERTIFICATE DOCUMENT";
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 1.5px;
+  }
+
+  #certifications .certificate-open {
+    display: inline-flex;
+    margin-top: 13px;
+    padding: 10px 0;
+    color: var(--violet);
+    font-size: 11px;
+  }
+}
