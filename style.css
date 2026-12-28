@@ -1717,48 +1717,56 @@ iframe {
     font-size: 11px;
   }
 }
-
 /* =========================================
-   MOBILE CERTIFICATE PREVIEW
+   CERTIFICATIONS — MOBILE PDF PREVIEW
+   Awards preview and desktop layout remain unchanged.
 ========================================= */
 
-@media (max-width: 760px) {
-
+@media screen and (max-width: 760px) {
   #certifications .certificate-preview {
     position: relative;
     display: flex;
+    width: 100%;
     height: 155px;
+    min-height: 155px;
     align-items: center;
     justify-content: center;
     flex-direction: column;
-    gap: 10px;
+    gap: 11px;
     overflow: hidden;
-    border: 1px solid rgba(155, 124, 255, .3);
+    border: 1px solid rgba(155, 124, 255, .35);
     border-radius: 10px;
     background:
       radial-gradient(
         circle at 50% 0%,
-        rgba(114, 86, 232, .2),
+        rgba(114, 86, 232, .20),
         transparent 70%
       ),
       linear-gradient(145deg, #171B36, #101428);
   }
 
-  /* Sembunyikan PDF viewer bawaan browser */
-  #certifications .certificate-preview iframe {
-    display: none;
+  /* Hide the native browser PDF plugin inside certification cards */
+  #certifications .certificate-preview > iframe,
+  #certifications .certificate-preview > embed,
+  #certifications .certificate-preview > object {
+    display: none !important;
+    visibility: hidden !important;
+    width: 0 !important;
+    height: 0 !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
   }
 
-  /* Ikon PDF */
   #certifications .certificate-preview::before {
     content: "PDF";
     display: flex;
     width: 48px;
     height: 58px;
+    flex: 0 0 58px;
     align-items: center;
     justify-content: center;
     border: 1px solid rgba(155, 124, 255, .5);
-    border-radius: 7px;
+    border-radius: 8px;
     background: rgba(114, 86, 232, .14);
     color: #B9A5FF;
     font-family: var(--mono);
@@ -1777,9 +1785,10 @@ iframe {
 
   #certifications .certificate-open {
     display: inline-flex;
-    margin-top: 13px;
-    padding: 10px 0;
+    width: fit-content;
+    margin-top: 12px;
+    padding: 8px 0;
     color: var(--violet);
-    font-size: 11px;
+    font-size: 10px;
   }
 }
